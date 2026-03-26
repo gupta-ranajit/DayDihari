@@ -1,0 +1,98 @@
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --muted-2: #64748b;
+  --border: #e2e8f0;
+  --input-bg: #f8fafc;
+  --input-border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-strong: #4338ca;
+  --accent: #0f172a;
+  --danger: #ef4444;
+  --danger-2: #dc2626;
+  --success: #10b981;
+  --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-strong: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b1221;
+  --card: #0f172a;
+  --text: #e2e8f0;
+  --muted: #cbd5e1;
+  --muted-2: #94a3b8;
+  --border: #1f2937;
+  --input-bg: #111827;
+  --input-border: #1f2937;
+  --primary: #8b5cf6;
+  --primary-strong: #7c3aed;
+  --accent: #e2e8f0;
+  --danger: #f87171;
+  --danger-2: #ef4444;
+  --success: #34d399;
+  --shadow-soft: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+  --shadow-strong: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  min-height: 100vh;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+input {
+  font-family: inherit;
+}
+
+.theme-ripple {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0.8;
+  animation: theme-ripple-anim 650ms ease-out forwards;
+  z-index: 999;
+}
+
+@keyframes theme-ripple-anim {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+}
